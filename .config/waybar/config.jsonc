@@ -207,6 +207,7 @@
 		"exec": "~/.config/waybar/scripts/weather.sh",
 		"restart-interval": 300,
 		"return-type": "json",
+		"escape": false,
 	},
 	"custom/update": {
 		"exec": "~/.config/waybar/scripts/system-update.sh",

@@ -1,14 +1,18 @@
 #!/bin/sh
-url='https://wttr.in/Semarang'
+dir=$(dirname "$0")
+url='https://wttr.is'
+fallbackurl='https://wttr.in'
 
-text=$(curl -fsS -m 10 "$url?m&format=%c+%f") || {
-  printf '{"text":"⚠️","tooltip":"Weather unavailable"}\n'
-  exit 0
-}
+if ! text=$(curl -fsS -m 10 "$url?m&format=%c+%f"); then
+  text=$(curl -fsS -m 10 "$fallbackurl?m&format=%c+%f") || {
+    printf '{"text":"⚠️","tooltip":"Weather unavailable"}\n'
+    exit 0
+  }
+fi
 text=$(printf '%s' "$text" | sed 's/+//')   # "+27°C" -> "27°C"
 
-# n = narrow, Q = no header, T = no color codes
-raw=$(curl -fsS -m 10 "$url?m&nQT") || raw="Forecast unavailable"
-tip=$(printf '%s' "$raw" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')   # pango markup
+raw=$(curl -fsS -m 10 "$url?m&QT") || raw="Forecast unavailable"
+
+tip=$(printf '%s\n' "$raw" | perl "$dir/weathertooltip.pl")
 
 jq -nc --arg text "$text" --arg tip "$tip" '{text: $text, tooltip: $tip}'
