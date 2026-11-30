@@ -1,0 +1,16 @@
+*.pl linguist-language=Perl linguist-detectable
+*.fish linguist-language=Shell linguist-detectable
+*.jsonc linguist-language=jsonc linguist-detectable
+*.toml linguist-language=TOML linguist-detectable
+*.ini linguist-language=INI linguist-detectable
+*.conf linguist-language=INI linguist-detectable
+*.list linguist-language=INI linguist-detectable
+*.tmtheme linguist-language=XML linguist-detectable
+*.theme linguist-language=INI linguist-detectable
+.config/sway/** linguist-language=INI linguist-detectable
+.config/swaylock/** linguist-language=INI linguist-detectable
+.config/tofi/** linguist-language=INI linguist-detectable
+.config/xdg-desktop-portal-termfilechooser/** linguist-language=INI linguist-detectable
+.config/xdg-desktop-portal-wlr/** linguist-language=INI linguist-detectable
+.config/yt-dlp/** linguist-language=INI linguist-detectable
+
