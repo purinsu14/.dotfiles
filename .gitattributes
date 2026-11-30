@@ -1,4 +1,4 @@
-*.pl linguist-language=Perl linguist-detectable=true
+*.pl linguist-language=Perl
 *.fish linguist-language=Shell linguist-detectable
 *.jsonc linguist-language=JSON linguist-detectable
 *.toml linguist-language=TOML linguist-detectable
