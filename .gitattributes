@@ -1,5 +1,5 @@
-*.pl linguist-language=Perl linguist-detectable
-*.fish linguist-language=Shell linguist-detectable
+**.pl linguist-language=Perl linguist-detectable
+**.fish linguist-language=Shell linguist-detectable
 *.jsonc linguist-language=jsonc linguist-detectable
 *.toml linguist-language=TOML linguist-detectable
 *.ini linguist-language=INI linguist-detectable
