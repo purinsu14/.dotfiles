@@ -12,6 +12,8 @@ alias lsa "eza -la"
 alias rm 'trash'
 alias reboot 'doas reboot'
 alias poweroff 'doas poweroff'
+alias mountusb0 'doas mount -o uid=$(id -u),gid=$(id -g),umask=022 /dev/sdc1 /mnt/usb0'
+for i in heute notes makenotes today; alias $i 'nvim ~/MyNotes/(date +%F).notes.md'; end
 
 if status is-interactive
     

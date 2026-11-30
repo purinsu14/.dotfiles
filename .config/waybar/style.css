@@ -1,12 +1,18 @@
-/* Waybar style for sway: Red (matches the TTY / fastfetch palette)
- * base #160a0d  surface0 #2a1218  surface1 #4a1c27  gray #888888
- * text #f5e6e9  subtext #c9a9b0
- * reds, light to dark:
- *   #ff8fa3  #ff4d6d  #e03a58  #b3203a  #8c1a2e
- */
+/* Waybar style for sway: Red (matches the TTY / fastfetch palette) */
+
+@define-color base     #160a0d;
+@define-color surface  #4a1c27;
+@define-color text     #f5e6e9;
+@define-color subtext  #c9a9b0;
+@define-color gray     #888888;
+@define-color pink     #ff8fa3;
+@define-color red1     #ff4d6d;
+@define-color red2     #e03a58;
+@define-color red3     #b3203a;
+@define-color red4     #8c1a2e;
 
 * {
-  font-family: "Lilex Nerd Font Mono Medium", "JetBrainsMono Nerd Font Mono", "Lilex Nerd Font", "JetBrainsMono Nerd Font", monospace;
+  font-family: "Lilex Nerd Font Mono Medium", "JetBrainsMono Nerd Font Mono", monospace;
   font-size: 14px;
   border: none;
   box-shadow: none;
@@ -14,22 +20,13 @@
 }
 
 window#waybar {
-  background-color: rgba(22, 10, 13, 0.2);
-  color: #f5e6e9;
+  background-color: alpha(@base, 0.2);
+  color: @text;
   transition: background-color 0.5s;
 }
 
-window#waybar.hidden {
-  opacity: 0.1;
-}
-
-.modules-left {
-  margin-left: 6px;
-}
-
-.modules-right {
-  margin-right: 6px;
-}
+.modules-left  { margin-left: 6px; }
+.modules-right { margin-right: 6px; }
 
 /* pills: every group and standalone module looks the same */
 
@@ -43,9 +40,9 @@ window#waybar.hidden {
 #backlight-group,
 #network-group,
 #tray-group {
-  background-color: #160a0d;
-  color: #f5e6e9;
-  border: 1px solid #4a1c27;
+  background-color: @base;
+  color: @text;
+  border: 1px solid @surface;
   border-radius: 8px;
   margin: 7px 3px;
   padding: 0 10px;
@@ -71,189 +68,82 @@ window#waybar.hidden {
   padding: 0 7px;
 }
 
-/* custom/update (classes come from system-update.sh) */
+/* colors: one rule per color, state overrides below */
+
+#temperature, #disk, #clock, #custom-brightness, #network,
+#custom-update.updates {
+  color: @pink;
+}
+
+#memory, #pulseaudio, #mpris, #cpu.freq {
+  color: @red1;
+}
+
+#cpu, #custom-gpu, #memory.warning,
+#custom-brightness.icon, #network.icon {
+  color: @red2;
+}
+
+#custom-weather,
+#mpris.title {
+  color: @subtext;
+}
+
+#custom-separator {
+  color: @red4;
+  font-size: 10px;
+  margin: 0 2px;
+}
+
+/* sizes */
+
+#idle_inhibitor, #mpris {
+  font-size: 19px;
+}
+
+#pulseaudio.icon, #custom-brightness.icon, #network.icon {
+  font-size: 20px;
+}
+
+#mpris.title {
+  font-size: 14px;
+}
 
 #custom-update {
   min-width: 14px;
 }
 
-#custom-update.updates {
-  color: #ff8fa3;
+/* states: gray = off / idle / disconnected */
+
+#custom-update.updated,
+#idle_inhibitor,
+#mpris.paused,
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted,
+#network.disconnected {
+  color: @gray;
 }
 
-#custom-update.updated {
-  color: #888888;
+/* after the gray rules on purpose: mic stays pink when only the output is muted */
+#pulseaudio.microphone {
+  color: @pink;
 }
 
-/* custom/weather (classes come from weather.py) */
-
-#custom-weather {
-  color: #c9a9b0;
-}
-
-#custom-weather.severe {
-  color: #ff4d6d;
-}
-
-#custom-weather.sunnyDay {
-  color: #ff8fa3;
-}
-
-#custom-weather.clearNight {
-  color: #e03a58;
-}
-
-#custom-weather.cloudyFoggyDay,
-#custom-weather.cloudyFoggyNight {
-  color: #c9a9b0;
-}
-
-#custom-weather.rainyDay,
-#custom-weather.rainyNight {
-  color: #e03a58;
-}
-
-#custom-weather.showyIcyDay,
-#custom-weather.snowyIcyNight {
-  color: #ff8fa3;
-}
-
-#custom-weather.default {
-  color: #f5e6e9;
-}
-
-/* separators */
-
-#custom-separator {
-  color: #8c1a2e;
-  font-size: 10px;
-  margin: 0 2px;
-}
-
-/* mobo drawer */
-
-#cpu {
-  color: #e03a58;
-}
-
-#cpu.freq {
-  color: #ff4d6d;
-}
-
-#temperature {
-  color: #ff8fa3;
-}
-
-#custom-gpu {
-  color: #e03a58;
-}
-
-#memory {
-  color: #ff4d6d;
-}
-
-#disk {
-  color: #ff8fa3;
+#idle_inhibitor.activated {
+  color: @red1;
 }
 
 #temperature.critical,
 #memory.critical {
-  color: #e03a58;
+  color: @red2;
   animation: blink 0.8s linear infinite alternate;
 }
 
-#memory.warning {
-  color: #e03a58;
-}
-
 @keyframes blink {
-  to {
-    color: #f5e6e9;
-  }
+  to { color: #f5e6e9; }
 }
 
-/* clock-group */
-
-#clock {
-  color: #ff8fa3;
-}
-
-/* idle inhibitor */
-
-#idle_inhibitor {
-  color: #888888;
-  font-size: 19px;
-}
-
-#idle_inhibitor.activated {
-  color: #ff4d6d;
-}
-
-/* mpris-group */
-
-#mpris {
-  color: #ff4d6d;
-  font-size: 19px;
-}
-
-#mpris.title {
-  color: #c9a9b0;
-  font-size: 14px;
-}
-
-#mpris.paused {
-  color: #888888;
-}
-
-/* audio group */
-
-#pulseaudio {
-  color: #ff4d6d;
-}
-
-#pulseaudio.icon {
-  font-size: 20px;
-}
-
-#pulseaudio.muted {
-  color: #888888;
-}
-
-#pulseaudio.microphone {
-  color: #ff8fa3;
-}
-
-#pulseaudio.microphone.source-muted {
-  color: #888888;
-}
-
-/* backlight group */
-
-#custom-brightness {
-  color: #ff8fa3;
-}
-
-#custom-brightness.icon {
-  color: #e03a58;
-  font-size: 20px;
-}
-
-/* network group */
-
-#network {
-  color: #ff8fa3;
-}
-
-#network.icon {
-  color: #e03a58;
-  font-size: 20px;
-}
-
-#network.disconnected {
-  color: #888888;
-}
-
-/* tray group */
+/* tray */
 
 #tray > .passive {
   -gtk-icon-effect: dim;
@@ -261,20 +151,20 @@ window#waybar.hidden {
 
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
-  background-color: #b3203a;
+  background-color: @red3;
 }
 
 /* tooltips */
 
 tooltip {
   border-radius: 12px;
-  border: 1px solid #4a1c27;
+  border: 1px solid @surface;
   padding: 12px;
-  background-color: #160a0d;
+  background-color: @base;
 }
 
 tooltip label {
   font-family: "Lilex Nerd Font Mono", "JetBrainsMono Nerd Font Mono", monospace;
-  color: #f5e6e9;
+  color: @text;
   padding: 5px;
 }

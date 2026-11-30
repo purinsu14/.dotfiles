@@ -41,12 +41,9 @@
 	},
 	"temperature": {
 		"interval": 10,
-		"tooltip": true,
-		// hwmon3 = k10temp (AMD CPU) on this machine. hwmon numbers can shift between boots.
-		// grep . /sys/class/hwmon/hwmon*/name
-		"hwmon-path": [
-			"/sys/class/hwmon/hwmon3/temp1_input",
-		],
+		// k10temp (AMD CPU). Stable PCI path: hwmonN numbers can shift between boots.
+		"hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+		"input-filename": "temp1_input",
 		"critical-threshold": 82,
 		"format": "󰔏 {temperatureC}°C",
 		"format-critical": "󰸁 {temperatureC}°C",
@@ -113,9 +110,8 @@
 		"signal": 8,
 		"format": "{icon}",
 		"format-icons": ["󰃞", "󰃟", "󰃠"],
-		"on-scroll-up": "~/.config/waybar/scripts/brightness.sh up >/dev/null; pkill -RTMIN+8 waybar",
-		"on-scroll-down": "~/.config/waybar/scripts/brightness.sh down >/dev/null; pkill -RTMIN+8 waybar",
-		"tooltip": true,
+		"on-scroll-up": "~/.config/waybar/scripts/brightness.sh up",
+		"on-scroll-down": "~/.config/waybar/scripts/brightness.sh down",
 	},
 	"custom/brightness#text": {
 		"exec": "~/.config/waybar/scripts/brightness.sh",
@@ -123,9 +119,8 @@
 		"interval": "once",
 		"signal": 8,
 		"format": "{text}",
-		"on-scroll-up": "~/.config/waybar/scripts/brightness.sh up >/dev/null; pkill -RTMIN+8 waybar",
-		"on-scroll-down": "~/.config/waybar/scripts/brightness.sh down >/dev/null; pkill -RTMIN+8 waybar",
-		"tooltip": false,
+		"on-scroll-up": "~/.config/waybar/scripts/brightness.sh up",
+		"on-scroll-down": "~/.config/waybar/scripts/brightness.sh down",
 	},
 
 	// NOTE : Network (icon + text, same drawer style as the rest)
@@ -144,7 +139,6 @@
 		"format-wifi": "{essid}  {bandwidthDownBytes}",
 		"format-ethernet": "{bandwidthDownBytes}  {bandwidthUpBytes}",
 		"format-disconnected": "offline",
-		"tooltip": false,
 		"on-click": "foot -e nmtui",
 	},
 
@@ -157,7 +151,6 @@
 		"on-click": "swayosd-client --output-volume mute-toggle",
 		"on-scroll-up": "swayosd-client --output-volume +1",
 		"on-scroll-down": "swayosd-client --output-volume -1",
-		"tooltip": true,
 		"tooltip-format": "{desc} | {volume}%",
 	},
 	"pulseaudio#text": {
@@ -167,7 +160,7 @@
 		"on-click": "swayosd-client --output-volume mute-toggle",
 		"on-scroll-up": "swayosd-client --output-volume +1",
 		"on-scroll-down": "swayosd-client --output-volume -1",
-		"tooltip": false,
+		"tooltip-format": "{desc} | {volume}%",
 	},
 	"pulseaudio#microphone": {
 		"format": "{format_source} {source_volume}%",
@@ -210,7 +203,8 @@
 
 	// NOTE : Misc
 	"custom/weather": {
-		"exec": "python3 ~/.config/waybar/scripts/weather.py",
+		// "exec": "python3 ~/.config/waybar/scripts/weather.py",
+		"exec": "~/.config/waybar/scripts/weather.sh",
 		"restart-interval": 300,
 		"return-type": "json",
 	},
@@ -228,7 +222,6 @@
 		"tooltip": false,
 	},
 	"idle_inhibitor": {
-		"tooltip": true,
 		"tooltip-format-activated": "Idle inhibitor: on",
 		"tooltip-format-deactivated": "Idle inhibitor: off",
 		"format": "{icon}",
@@ -240,7 +233,6 @@
 		"orientation": "inherit",
 		"drawer": {
 			"transition-duration": 500,
-			"children-class": "mobo-child",
 			"transition-left-to-right": true,
 		},
 		"modules": ["cpu", "cpu#freq", "temperature", "custom/gpu", "memory", "disk"],
@@ -249,7 +241,6 @@
 		"orientation": "inherit",
 		"drawer": {
 			"transition-duration": 500,
-			"children-class": "clock-child",
 			"transition-left-to-right": true,
 		},
 		"modules": ["clock#time", "clock#date"],
@@ -258,7 +249,6 @@
 		"orientation": "inherit",
 		"drawer": {
 			"transition-duration": 500,
-			"children-class": "mpris-child",
 			"transition-left-to-right": true,
 		},
 		"modules": ["mpris", "mpris#title"],
@@ -267,7 +257,6 @@
 		"orientation": "inherit",
 		"drawer": {
 			"transition-duration": 500,
-			"children-class": "audio-child",
 			"transition-left-to-right": true,
 		},
 		"modules": ["pulseaudio#icon", "pulseaudio#text", "pulseaudio#microphone"],
@@ -276,7 +265,6 @@
 		"orientation": "inherit",
 		"drawer": {
 			"transition-duration": 500,
-			"children-class": "backlight-child",
 			"transition-left-to-right": true,
 		},
 		"modules": ["custom/brightness#icon", "custom/brightness#text"],
@@ -285,7 +273,6 @@
 		"orientation": "inherit",
 		"drawer": {
 			"transition-duration": 500,
-			"children-class": "network-child",
 			"transition-left-to-right": true,
 		},
 		"modules": ["network#icon", "network#text"],

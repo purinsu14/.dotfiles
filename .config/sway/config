@@ -211,7 +211,7 @@ mode "resize" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-bindsym $mod+r mode "resize"
+bindsym $mod+Shift+r mode "resize"
 #
 # Utilities:
 #
@@ -262,6 +262,7 @@ bindsym $mod+r mode "resize"
 #
     #grim and slurp lol
     bindsym Print exec grim -g "$(slurp)" - | wl-copy
+    bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
 
     #F1
     bindsym $mod+F1 exec $term -e nvim ~/.config/sway/config

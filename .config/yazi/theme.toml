@@ -136,7 +136,7 @@ tbl_cell = { fg = "#e03a58", reversed = true }
 tbl_col = { bold = true }
 
 [icon]
-dirs = [
+prepend_dirs = [
 	{ name = ".config", text = "", fg = "#ff8fa3" },
 	{ name = ".git", text = "", fg = "#ff8fa3" },
 	{ name = ".github", text = "", fg = "#ff8fa3" },
@@ -147,8 +147,10 @@ dirs = [
 	{ name = "Music", text = "", fg = "#ff8fa3" },
 	{ name = "Pictures", text = "", fg = "#ff8fa3" },
 	{ name = "Videos", text = "", fg = "#ff8fa3" },
+	{ name = "MyNotes", text = "󰠮", fg = "#ff8fa3" },
 ]
-conds = [
+
+prepend_conds = [
 	# Special files
 	{ if = "orphan", text = "", fg = "#e8d5d9" },
 	{ if = "link", text = "", fg = "#a88f95" },
@@ -158,14 +160,17 @@ conds = [
 	{ if = "sock", text = "", fg = "#e0b872" },
 	{ if = "sticky", text = "", fg = "#e0b872" },
 	{ if = "dummy", text = "", fg = "#e03a58" },
-
 	# Fallback
 	{ if = "dir", text = "", fg = "#ff8fa3" },
 	{ if = "exec", text = "", fg = "#a3b88c" },
 	{ if = "!dir", text = "", fg = "#e8d5d9" },
 ]
 
-files = [
+prepend_globs = [
+	{ url = "*.notes.md", text = "\uf249", fg = "#ff8fa3"},
+]
+
+prepend_files = [
 	{ name = "eslint.config.cjs", text = "", fg = "#6b3b46" },
 	{ name = "hyprlandd.conf", text = "", fg = "#86b3b1" },
 	{ name = "settings.gradle", text = "", fg = "#6b3b46" },
