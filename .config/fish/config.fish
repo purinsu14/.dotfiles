@@ -23,6 +23,7 @@ if status is-interactive
     abbr -a xbpsquery 'xbps-query -Rs'
     abbr -a xbpsremove 'doas xbps-remove'
     abbr -a trash --set-cursor 'trash-%'
+    abbr -a ytdlp 'yt-dlp'
 
     if test "$TERM" = "linux"
         set -g fish_color_user brgreen

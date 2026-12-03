@@ -261,8 +261,8 @@ bindsym $mod+Shift+r mode "resize"
 # Custom Keybinds:
 #
     #grim and slurp lol
-    bindsym Print exec grim -g "$(slurp)" - | wl-copy
-    bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
+    bindsym Print exec fish -c 'mkdir -p ~/Pictures/Screenshots; and grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png'
+    bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy -t image/png
 
     #F1
     bindsym $mod+F1 exec $term -e nvim ~/.config/sway/config
@@ -273,6 +273,7 @@ bindsym $mod+Shift+r mode "resize"
     #cliphist altv
     # bindsym $alt+v exec cliphist list | tofi --prompt-text "cliphist: " | cliphist decode | wl-copy
     bindsym $alt+v exec cliphist list | fuzzel --dmenu --with-nth 2 --prompt "cliphist: " | cliphist decode | wl-copy
+    bindsym Ctrl+Shift+Escape exec $term -e btop
 
 #add theme
 include themes/rainyxtheme
