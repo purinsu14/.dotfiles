@@ -3,7 +3,7 @@
 function cai
     set -l f $argv[1]
     if test -z "$f" # if no additional path
-        set f (ls -t ~/Pictures/Screenshots/*.png | head -1) # set to latest ss
+        set f (ls ~/Pictures/Screenshots/*.png | tail -1) # set to latest ss
     end
     test -f "$f"; or begin
         echo "no image found" ## if no ss, or no path to img, echo.
